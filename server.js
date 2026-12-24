@@ -13,6 +13,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
+const SERVER_BOOT_TS = new Date().toISOString();
 
 // =========================================================
 // MTIME-CACHED CONFIG LOADER (backend/config.js)
@@ -27,12 +28,15 @@ function getConfig() {
       const stat = fs.statSync(configPath);
       if (_cachedConfig && stat.mtimeMs === _cachedConfigMtime) return _cachedConfig;
       const configContent = fs.readFileSync(configPath, 'utf8');
-      const script = new vm.Script(configContent + '\n;({GAS_URL, APP_ENV, ROOT_FOLDER_ID})');
+      const script = new vm.Script(configContent + '\n;({GAS_URL, APP_ENV, APP_VERSION, ROOT_FOLDER_ID, PRIMARY_URL, SECONDARY_URL})');
       const result = script.runInNewContext({});
       _cachedConfig = {
         GAS_URL: result.GAS_URL,
         APP_ENV: result.APP_ENV || 'Prod',
-        ROOT_FOLDER_ID: result.ROOT_FOLDER_ID
+        APP_VERSION: result.APP_VERSION || '1.0.0',
+        ROOT_FOLDER_ID: result.ROOT_FOLDER_ID,
+        PRIMARY_URL: result.PRIMARY_URL || '',
+        SECONDARY_URL: result.SECONDARY_URL || ''
       };
       _cachedConfigMtime = stat.mtimeMs;
       return _cachedConfig;
@@ -40,7 +44,31 @@ function getConfig() {
   } catch (e) {
     console.error('Could not load backend/config.js', e);
   }
-  return { GAS_URL: null, APP_ENV: 'Prod', ROOT_FOLDER_ID: null };
+  return { GAS_URL: null, APP_ENV: 'Prod', APP_VERSION: '1.0.0', ROOT_FOLDER_ID: null, PRIMARY_URL: '', SECONDARY_URL: '' };
+}
+
+function getBuildVersionInfo() {
+  const cfg = getConfig();
+  try {
+    const vPath = path.join(__dirname, 'frontend', 'version.json');
+    if (fs.existsSync(vPath)) {
+      const parsed = JSON.parse(fs.readFileSync(vPath, 'utf8'));
+      if (parsed?.version) {
+        return {
+          version: String(parsed.version),
+          env: cfg.APP_ENV,
+          deployedAt: parsed.deployedAt || SERVER_BOOT_TS,
+          source: 'ai-studio'
+        };
+      }
+    }
+  } catch {}
+  return {
+    version: `${cfg.APP_VERSION}-${SERVER_BOOT_TS}`,
+    env: cfg.APP_ENV,
+    deployedAt: SERVER_BOOT_TS,
+    source: 'ai-studio'
+  };
 }
 
 // =========================================================
@@ -259,11 +287,16 @@ app.use(compression({ threshold: 512 }));
 app.use(bodyParser.json({ limit: '50mb' }));
 
 // Static assets strictly scoped to frontend/ + public backend/config.js
-app.use('/css', express.static(path.join(__dirname, 'frontend', 'css'), { maxAge: '5m' }));
-app.use('/js', express.static(path.join(__dirname, 'frontend', 'js'), { maxAge: '5m' }));
+// Use no-cache so browsers always revalidate immediately after new deployments
+app.use('/css', express.static(path.join(__dirname, 'frontend', 'css'), { maxAge: 0, etag: true, lastModified: true, setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
+app.use('/js', express.static(path.join(__dirname, 'frontend', 'js'), { maxAge: 0, etag: true, lastModified: true, setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
+app.get('/version.json', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.json(getBuildVersionInfo());
+});
 app.get('/backend/config.js', (req, res) => {
   res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.sendFile(path.join(__dirname, 'backend', 'config.js'));
 });
 
@@ -388,8 +421,10 @@ app.get('/api/health', (req, res) => {
 });
 
 app.get('/api/env', (req, res) => {
-  const { APP_ENV } = getConfig();
-  res.json({ env: APP_ENV });
+  const { APP_ENV, PRIMARY_URL, SECONDARY_URL } = getConfig();
+  const v = getBuildVersionInfo();
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ env: APP_ENV, version: v.version, primaryUrl: PRIMARY_URL, secondaryUrl: SECONDARY_URL });
 });
 
 app.post('/api/presence/leave', (req, res) => {
@@ -611,7 +646,7 @@ app.use((req, res, next) => {
   if (BLOCKED_EXACT.has(req.path) || BLOCKED_PREFIXES.some((p) => req.path.startsWith(p))) {
     return res.status(404).send('Not Found');
   }
-  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
 

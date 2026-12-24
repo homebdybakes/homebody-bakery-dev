@@ -81,6 +81,55 @@
   </main>
 
   <script src="./backend/config.js"></script>
+  <script>
+    // Early Primary (AI Studio) -> Secondary (GitHub Pages) failover watchdog.
+    // Runs before ES modules load so script/boot failures or hangs auto-redirect cleanly.
+    (function () {
+      var host = window.location.hostname || '';
+      var isSecondary = !host || host.endsWith('.github.io') || window.location.protocol === 'file:';
+      if (isSecondary) return;
+
+      var cfg = window.BAKERY_CONFIG || {};
+      var secondaryBase = cfg.SECONDARY_URL || '';
+      if (!secondaryBase) return;
+
+      var booted = false;
+      var redirected = false;
+      window.__ahbMarkBooted = function () { booted = true; };
+
+      function goSecondary() {
+        if (booted || redirected) return;
+        try {
+          var lastTs = Number(sessionStorage.getItem('ahb_failover_ts') || '0');
+          if (Date.now() - lastTs < 30000) return;
+          sessionStorage.setItem('ahb_failover_ts', String(Date.now()));
+        } catch (e) {}
+        redirected = true;
+        try {
+          var u = new URL(secondaryBase);
+          u.searchParams.set('from', 'primary');
+          u.searchParams.set('t', String(Date.now()));
+          u.hash = window.location.hash || '#/';
+          window.location.replace(u.toString());
+        } catch (e) {
+          window.location.replace(secondaryBase);
+        }
+      }
+
+      window.addEventListener('error', function (ev) {
+        if (!booted && ev && ev.target && (ev.target.tagName === 'SCRIPT' || ev.target.tagName === 'LINK')) {
+          goSecondary();
+        }
+      }, true);
+
+      setTimeout(function () {
+        var container = document.getElementById('app-container');
+        if (!booted && (!container || !container.innerHTML.trim())) {
+          goSecondary();
+        }
+      }, 12000);
+    })();
+  </script>
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>

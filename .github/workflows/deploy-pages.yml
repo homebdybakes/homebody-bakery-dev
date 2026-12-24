@@ -31,13 +31,33 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Stage public static storefront files
+      - name: Stage public static storefront files with cache-busting version stamp
         run: |
           rm -rf _site
           mkdir -p _site/backend
           cp -r frontend/* _site/
           cp backend/config.js _site/backend/config.js
           touch _site/.nojekyll
+
+          SHORT_SHA="${GITHUB_SHA::7}"
+          DEPLOYED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          cat <<EOF > _site/version.json
+          {
+            "version": "${SHORT_SHA}",
+            "deployedAt": "${DEPLOYED_AT}",
+            "source": "github-pages"
+          }
+          EOF
+
+          # Append cache-busting query string so returning browsers always load latest assets
+          sed -i \
+            -e "s|./css/tailwind.css|./css/tailwind.css?v=${SHORT_SHA}|g" \
+            -e "s|./css/style.css|./css/style.css?v=${SHORT_SHA}|g" \
+            -e "s|./backend/config.js|./backend/config.js?v=${SHORT_SHA}|g" \
+            -e "s|./js/main.js|./js/main.js?v=${SHORT_SHA}|g" \
+            _site/index.html
+
+          echo "Stamped version ${SHORT_SHA} (${DEPLOYED_AT})"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

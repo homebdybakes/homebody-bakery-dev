@@ -1,6 +1,7 @@
 import { State, initTheme, toggleDarkMode, updateCartCount, getCartTotal } from './state.js';
 import { getAppEnv } from './api.js';
 import { LiveSync } from './live-sync.js';
+import { VersionSync } from './version-check.js';
 import { downloadQRCode } from './paynow.js';
 import { Router, adminLogout, refreshAdminDashboard } from './router.js';
 import {
@@ -139,7 +140,9 @@ window.addEventListener('pageshow', (event) => {
 });
 
 // Boot application
+if (typeof window.__ahbMarkBooted === 'function') window.__ahbMarkBooted();
 LiveSync.init();
+VersionSync.init();
 getAppEnv();
 Router.init();
 verifyPendingOrders();
