@@ -585,7 +585,7 @@ export async function renderCheckout(container) {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="custPhone" class="block text-xs font-bold text-stone-600 dark:text-stone-400 uppercase mb-1">WhatsApp Number *</label>
-              <input type="tel" id="custPhone" required pattern="^[0-9+\\s-]{8,15}$" placeholder="e.g. 91234567" class="w-full p-2.5 border border-stone-300 dark:border-stone-700 rounded-xl bg-stone-50 dark:bg-stone-950 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600">
+              <input type="tel" id="custPhone" required pattern="^[0-9+\\s\\-]{8,15}$" placeholder="e.g. 91234567" class="w-full p-2.5 border border-stone-300 dark:border-stone-700 rounded-xl bg-stone-50 dark:bg-stone-950 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600">
             </div>
             <div>
               <label for="custEmail" class="block text-xs font-bold text-stone-600 dark:text-stone-400 uppercase mb-1">Email Address *</label>
