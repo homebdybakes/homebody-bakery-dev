@@ -7,6 +7,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
 import vm from 'vm';
+import crypto from 'crypto';
 import { WebSocketServer } from 'ws';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -47,6 +48,31 @@ function getConfig() {
   return { GAS_URL: null, APP_ENV: 'Prod', APP_VERSION: '1.0.0', ROOT_FOLDER_ID: null, PRIMARY_URL: '', SECONDARY_URL: '' };
 }
 
+// Stable content hash of deployed frontend + config: changes only when code changes,
+// never on Cloud Run cold starts / restarts (prevents needless client reloads).
+let _contentHash = null;
+function computeContentHash() {
+  if (_contentHash) return _contentHash;
+  const hash = crypto.createHash('sha1');
+  const walk = (dir) => {
+    let entries = [];
+    try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    entries.sort((a, b) => a.name.localeCompare(b.name));
+    for (const e of entries) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) walk(full);
+      else if (e.isFile()) {
+        hash.update(path.relative(__dirname, full));
+        try { hash.update(fs.readFileSync(full)); } catch {}
+      }
+    }
+  };
+  walk(path.join(__dirname, 'frontend'));
+  try { hash.update(fs.readFileSync(path.join(__dirname, 'backend', 'config.js'))); } catch {}
+  _contentHash = hash.digest('hex').slice(0, 12);
+  return _contentHash;
+}
+
 function getBuildVersionInfo() {
   const cfg = getConfig();
   try {
@@ -64,7 +90,7 @@ function getBuildVersionInfo() {
     }
   } catch {}
   return {
-    version: `${cfg.APP_VERSION}-${SERVER_BOOT_TS}`,
+    version: `${cfg.APP_VERSION}-${computeContentHash()}`,
     env: cfg.APP_ENV,
     deployedAt: SERVER_BOOT_TS,
     source: 'ai-studio'
