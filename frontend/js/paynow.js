@@ -98,7 +98,7 @@ export async function downloadQRCode(orderId, amount, paynowNumber) {
 
   const safeOrderId = String(orderId || 'order').replace(/[^a-zA-Z0-9_-]/g, '_');
   const link = document.createElement('a');
-  link.download = `AliciaHoBakery_PayNow_${safeOrderId}.png`;
+  link.download = `HomebodyBakery_PayNow_${safeOrderId}.png`;
   link.href = exportCanvas.toDataURL('image/png');
   document.body.appendChild(link);
   link.click();

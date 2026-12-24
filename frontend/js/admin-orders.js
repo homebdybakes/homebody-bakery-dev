@@ -774,7 +774,7 @@ export function exportOrdersCsv() {
   const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = `AliciaHoBakery_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
+  link.download = `HomebodyBakery_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

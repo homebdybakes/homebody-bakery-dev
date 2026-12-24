@@ -1,7 +1,7 @@
 {
-  "name": "alicia-ho-bakery",
+  "name": "homebody-bakery",
   "version": "1.0.0",
-  "description": "Alicia Ho Bakery online storefront and order management system.",
+  "description": "Homebody Bakery online storefront and order management system.",
   "main": "server.js",
   "type": "module",
   "scripts": {
@@ -17,7 +17,7 @@
     "paynow",
     "google-apps-script"
   ],
-  "author": "Alicia Ho Bakery",
+  "author": "Homebody Bakery",
   "license": "ISC",
   "dependencies": {
     "body-parser": "^2.3.0",

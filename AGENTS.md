@@ -1,4 +1,4 @@
-# Alicia Ho Bakery Project Rules
+# Homebody Bakery Project Rules
 
 ## Account Isolation (Mandatory)
 - **ONLY** use `homebdy.bakes@gmail.com` and GitHub account `homebdybakes` across Google Drive, Google Sheets, Google Apps Script, GitHub, GitHub Pages, and Google AI Studio.
@@ -8,16 +8,16 @@
 ## Two-Environment Workflow (No Local Test Server Stack)
 - Do **not** build a local dev simulator or local test server stack for this project.
 - **Dev Environment (`homebdy.bakes@gmail.com` / `homebdybakes`):**
-  - GitHub Repo: `https://github.com/homebdybakes/alicia-ho-bakery-dev`
-  - GitHub Pages: `https://homebdybakes.github.io/alicia-ho-bakery-dev/`
-  - Drive Root Folder (`Alicia_Ho_Bakery_Dev`): `1qUXT4HGopWmx92G4i0B0uX8u_A0FmnxF`
+  - GitHub Repo: `https://github.com/homebdybakes/homebody-bakery-dev`
+  - GitHub Pages: `https://homebdybakes.github.io/homebody-bakery-dev/`
+  - Drive Root Folder (`Homebody_Bakery_Dev`): `1qUXT4HGopWmx92G4i0B0uX8u_A0FmnxF`
   - Apps Script ID: `1KOJ-a3az1HUi8KLnL70ZsQKPnxiq2HHjow2R0WVc9yWbgPHWcWNu_2PY`
   - Apps Script Deployment ID: `AKfycbwK3-Fu9qwGlXsi9nvPZQHdXaghuAQGc2uAo-QmszfT0TygYy07BYNdiChq8W119eWG`
   - `backend/config.js` must have `APP_ENV = "Dev"` in the Dev repo.
 - **Prod Environment (`homebdy.bakes@gmail.com` / `homebdybakes`):**
-  - GitHub Repo: `https://github.com/homebdybakes/alicia-ho-bakery`
-  - GitHub Pages: `https://homebdybakes.github.io/alicia-ho-bakery/`
-  - Drive Root Folder (`Alicia_Ho_Bakery_Prod`): `1-MqyTT9NemWy30ov9vUlqPdIELkISNC2`
+  - GitHub Repo: `https://github.com/homebdybakes/homebody-bakery`
+  - GitHub Pages: `https://homebdybakes.github.io/homebody-bakery/`
+  - Drive Root Folder (`Homebody_Bakery_Prod`): `1-MqyTT9NemWy30ov9vUlqPdIELkISNC2`
   - Apps Script ID: `1svORIMgBZPQGRBOKlN5HBS7M7awAHQ7pF1PRNNiRAQTMVST0TIJzNtbg`
   - Apps Script Deployment ID: `AKfycbylPEAh6dspmpuEE2pvAJGmmUrVaqFaxoS3yT87sLtAuFcYfI8qMz2i6UtJvFhW-AJK`
   - `backend/config.js` must have `APP_ENV = "Prod"` in the Prod repo.

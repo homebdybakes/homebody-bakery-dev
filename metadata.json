@@ -1,6 +1,6 @@
 {
-  "name": "Alicia Ho Bakery (Dev)",
-  "description": "Handcrafted baked goods storefront and order management system for Alicia Ho Bakery.",
+  "name": "Homebody Bakery (Dev)",
+  "description": "Handcrafted baked goods storefront and order management system for Homebody Bakery.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

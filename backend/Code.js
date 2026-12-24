@@ -1,4 +1,4 @@
-// Alicia Ho Bakery - Single-Shop Google Apps Script Backend (Pure GAS V8)
+// Homebody Bakery - Single-Shop Google Apps Script Backend (Pure GAS V8)
 // ROOT_FOLDER_ID, GAS_URL, APP_ENV, CONFIG are defined in config.js
 
 var _activeRootFolderId = null;
@@ -8,7 +8,7 @@ var ADMIN_TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 function doGet() {
   return ContentService.createTextOutput(JSON.stringify({
     success: true,
-    service: "Alicia Ho Bakery API",
+    service: "Homebody Bakery API",
     env: typeof APP_ENV !== "undefined" ? APP_ENV : "Unknown"
   })).setMimeType(ContentService.MimeType.JSON);
 }
@@ -20,7 +20,7 @@ function authorizeAndInitialize() {
   var products = getProducts(true);
   var ordersSheetId = getOrdersSheetId();
   var diag = _getEmailDiagnostics();
-  console.log("Initialized Alicia Ho Bakery (" + (typeof APP_ENV !== "undefined" ? APP_ENV : "") + ")");
+  console.log("Initialized Homebody Bakery (" + (typeof APP_ENV !== "undefined" ? APP_ENV : "") + ")");
   console.log("Root Folder ID: " + _getActiveRootId());
   console.log("Shop Name: " + shop.shopName);
   console.log("Orders Sheet ID: " + ordersSheetId);
@@ -401,7 +401,7 @@ function _normalizeSocialLinks(raw) {
 
 function _defaultShopSettings() {
   return {
-    shopName: "Alicia Ho Bakery",
+    shopName: "Homebody Bakery",
     tagline: "Small-batch handcrafted bakes, freshly made to order",
     shopType: "online", // 'online' (pre-order) or 'retail' (walk-in pop-up)
     isOpen: true,
@@ -411,10 +411,10 @@ function _defaultShopSettings() {
     paynowNumber: "",
     supportWhatsApp: "",
     bannerImageId: "",
-    infoHtml: "<p>Welcome to <strong>Alicia Ho Bakery</strong>! Browse our fresh seasonal bakes below and place your order with PayNow.</p>",
-    emailProcessing: "Thank you for your order with Alicia Ho Bakery! We have received your payment screenshot and will verify it shortly.",
+    infoHtml: "<p>Welcome to <strong>Homebody Bakery</strong>! Browse our fresh seasonal bakes below and place your order with PayNow.</p>",
+    emailProcessing: "Thank you for your order with Homebody Bakery! We have received your payment screenshot and will verify it shortly.",
     emailConfirmed: "Your payment is confirmed! We can't wait to bake your order fresh for you.",
-    emailFooter: "With warmth & butter, Alicia Ho Bakery",
+    emailFooter: "With warmth & butter, Homebody Bakery",
     summaryImageId: "",
     summaryImageName: "",
     summaryPdfId: "",
@@ -614,7 +614,7 @@ function saveShopSettings(payload) {
       next.summaryPdfName = "";
     }
 
-    if (payload.shopName !== undefined) next.shopName = String(payload.shopName).trim() || "Alicia Ho Bakery";
+    if (payload.shopName !== undefined) next.shopName = String(payload.shopName).trim() || "Homebody Bakery";
     if (payload.tagline !== undefined) next.tagline = String(payload.tagline).trim();
     if (payload.shopType !== undefined) next.shopType = payload.shopType === "retail" ? "retail" : "online";
     if (payload.isOpen !== undefined) next.isOpen = Boolean(payload.isOpen);
@@ -1869,7 +1869,7 @@ function exportBakeSheet(itemStats) {
   var folder = _getOrCreateSubfolder("Bake_Sheets");
   var tz = Session.getScriptTimeZone() || "Asia/Singapore";
   var timestamp = Utilities.formatDate(new Date(), tz, "yyyyMMdd_HHmmss");
-  var fileName = (shop.shopName || "Alicia Ho Bakery") + " - Bake Sheet - " + timestamp;
+  var fileName = (shop.shopName || "Homebody Bakery") + " - Bake Sheet - " + timestamp;
 
   var ss = SpreadsheetApp.create(fileName);
   var sheet = ss.getSheets()[0];
@@ -1946,7 +1946,7 @@ function _sendOrderEmail(email, orderId, customerName, cart, totalAmount, shop, 
     var quota = MailApp.getRemainingDailyQuota();
     if (quota <= 0) return "Failed: Daily email quota exhausted.";
 
-    var safeShopName = (shop && shop.shopName) ? String(shop.shopName).trim() : "Alicia Ho Bakery";
+    var safeShopName = (shop && shop.shopName) ? String(shop.shopName).trim() : "Homebody Bakery";
     var safeCustomer = String(customerName || "Valued Customer").trim() || "Valued Customer";
     var tz = Session.getScriptTimeZone() || "Asia/Singapore";
     var sentAtStr = Utilities.formatDate(new Date(), tz, "dd MMM yyyy, HH:mm") + " (SGT)";

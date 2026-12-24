@@ -616,7 +616,7 @@ app.use((req, res, next) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Alicia Ho Bakery server listening on port ${PORT}`);
+  console.log(`Homebody Bakery server listening on port ${PORT}`);
 });
 
 async function gracefulShutdown(signal) {

@@ -93,7 +93,7 @@ function connect() {
 export const LiveSync = {
   init() {
     if (typeof BroadcastChannel !== 'undefined' && !bc) {
-      bc = new BroadcastChannel('alicia_ho_bakery_sync');
+      bc = new BroadcastChannel('homebody_bakery_sync');
       bc.onmessage = (ev) => {
         if (ev.data && ev.data.sender !== getClientId()) {
           notifyListeners(ev.data);
