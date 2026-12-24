@@ -1,4 +1,4 @@
-# Homebody Bakery Project Rules
+# homebody bakery Project Rules
 
 ## Account Isolation (Mandatory)
 - **ONLY** use `homebdy.bakes@gmail.com` and GitHub account `homebdybakes` across Google Drive, Google Sheets, Google Apps Script, GitHub, GitHub Pages, and Google AI Studio.

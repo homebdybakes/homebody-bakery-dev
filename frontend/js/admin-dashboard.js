@@ -160,7 +160,7 @@ export async function renderAdminDashboard(container, { forceRefresh = false, in
       <!-- Top Admin Bar -->
       <div class="flex flex-wrap justify-between items-center gap-3 mb-4 px-3 sm:px-0 pt-3 sm:pt-0">
         <div>
-          <h2 class="text-2xl font-display font-bold">${escapeHTML(shop?.shopName || 'Homebody Bakery')} Admin</h2>
+          <h2 class="text-2xl font-display font-bold">${escapeHTML(shop?.shopName || 'homebody bakery')} Admin</h2>
           <p class="text-xs text-stone-500 dark:text-stone-400">Single-Shop Bakery Management &middot; Environment: <strong class="uppercase">${escapeHTML(State.env)}</strong></p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -199,7 +199,7 @@ export async function renderAdminDashboard(container, { forceRefresh = false, in
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label for="stName" class="block text-xs font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider mb-1">Bakery Name</label>
-              <input type="text" id="stName" value="${escapeHTML(shop?.shopName || 'Homebody Bakery')}" class="w-full p-2.5 border border-stone-300 dark:border-stone-700 rounded-xl dark:bg-stone-950 text-sm">
+              <input type="text" id="stName" value="${escapeHTML(shop?.shopName || 'homebody bakery')}" class="w-full p-2.5 border border-stone-300 dark:border-stone-700 rounded-xl dark:bg-stone-950 text-sm">
             </div>
             <div>
               <label for="stTagline" class="block text-xs font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider mb-1">Tagline</label>
@@ -383,7 +383,7 @@ export async function saveShopSettings() {
   else infoHtml = document.getElementById('stInfo')?.innerHTML || '';
 
   const payload = {
-    shopName: document.getElementById('stName').value.trim() || 'Homebody Bakery',
+    shopName: document.getElementById('stName').value.trim() || 'homebody bakery',
     tagline: document.getElementById('stTagline').value.trim(),
     shopType: document.getElementById('stShopType').value,
     closingDate: document.getElementById('stClose').value,

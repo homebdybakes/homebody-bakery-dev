@@ -33,7 +33,7 @@ function buildSupportWhatsAppUrl(supportPhone, orderId, customerName, shopName) 
   const digits = String(supportPhone || '').replace(/\D/g, '');
   if (!digits) return '';
   const sgDigits = digits.length === 8 ? `65${digits}` : digits;
-  const text = `Hi ${shopName || 'Homebody Bakery'}, I have an inquiry regarding my order.\nOrder ID: ${orderId}\nName: ${customerName || ''}`;
+  const text = `Hi ${shopName || 'homebody bakery'}, I have an inquiry regarding my order.\nOrder ID: ${orderId}\nName: ${customerName || ''}`;
   return `https://wa.me/${sgDigits}?text=${encodeURIComponent(text)}`;
 }
 
@@ -194,7 +194,7 @@ export async function renderShop(container) {
   const { shop, products } = await loadShopData();
   await loadDOMPurify();
 
-  const shopName = shop?.shopName || 'Homebody Bakery';
+  const shopName = shop?.shopName || 'homebody bakery';
   const titleEl = document.getElementById('appTitleDisplay');
   if (titleEl) titleEl.innerText = shopName;
   document.title = shopName;
@@ -328,7 +328,7 @@ export async function renderShop(container) {
       <footer class="mt-12 pt-6 border-t border-stone-200 dark:border-stone-800 text-center space-y-3">
         <p class="font-display font-semibold text-base text-stone-800 dark:text-stone-200">${escapeHTML(shopName)}</p>
         ${socialBarHtml ? `<div class="flex justify-center">${renderSocialLinksBarHtml(shop, { compact: true })}</div>` : ''}
-        <p class="text-xs text-stone-500 dark:text-stone-400">Handcrafted with care &middot; Powered by Homebody Bakery</p>
+        <p class="text-xs text-stone-500 dark:text-stone-400">Handcrafted with care &middot; Powered by homebody bakery</p>
       </footer>
 
       ${openNow ? `
@@ -1012,7 +1012,7 @@ function openCustomerEditOrderModal(order, creds, onSaved) {
 
 export async function renderMyOrdersPage(container) {
   const { shop } = await loadShopData();
-  const shopName = shop?.shopName || 'Homebody Bakery';
+  const shopName = shop?.shopName || 'homebody bakery';
 
   let savedCreds = { email: '', contact: '' };
   try {

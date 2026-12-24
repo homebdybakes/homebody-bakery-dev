@@ -1,4 +1,4 @@
-// Shared reactive application state & safe utilities for Homebody Bakery
+// Shared reactive application state & safe utilities for homebody bakery
 
 export const State = {
   env: (typeof window !== 'undefined' && window.BAKERY_CONFIG?.APP_ENV) || 'Prod',
