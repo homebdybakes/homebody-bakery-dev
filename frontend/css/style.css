@@ -54,3 +54,17 @@
 .dark .ql-editor {
   color: #f3f4f6;
 }
+
+.brand-logo-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  .brand-logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
