@@ -20,8 +20,6 @@ function getSecondaryUrlWithRoute() {
   if (!base) return '';
   try {
     const u = new URL(base);
-    u.searchParams.set('from', 'primary');
-    u.searchParams.set('t', String(Date.now()));
     u.hash = window.location.hash || '#/';
     return u.toString();
   } catch {
@@ -140,30 +138,8 @@ async function checkPrimaryHealth() {
   }
 }
 
-function renderSecondaryNoticeIfNeeded() {
-  if (!isStaticHost()) return;
-  try {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('from') !== 'primary') return;
-    const cfg = getBakeryConfig();
-    const primaryUrl = cfg.PRIMARY_URL || '';
-
-    const bar = document.createElement('div');
-    bar.id = 'secondaryFailoverNotice';
-    bar.className = 'bg-stone-900 text-stone-100 text-xs px-3 py-1.5 flex flex-wrap items-center justify-center gap-2 border-b border-stone-700';
-    bar.innerHTML = `
-      <span><i class="fas fa-shield-halved text-amber-400 mr-1"></i> You are viewing the backup site because the primary site was unresponsive.</span>
-      ${primaryUrl ? `<a href="${primaryUrl}" class="underline font-bold text-amber-300 hover:text-amber-200">Try primary site</a>` : ''}
-      <button type="button" id="dismissBackupNotice" class="ml-1 text-stone-400 hover:text-white font-bold px-1">&times;</button>
-    `;
-    document.body.prepend(bar);
-    bar.querySelector('#dismissBackupNotice')?.addEventListener('click', () => bar.remove());
-  } catch {}
-}
-
 export const VersionSync = {
   init() {
-    renderSecondaryNoticeIfNeeded();
     checkForNewVersion();
     if (_pollTimer) clearInterval(_pollTimer);
     _pollTimer = setInterval(checkForNewVersion, VERSION_POLL_MS);

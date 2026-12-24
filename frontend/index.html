@@ -107,8 +107,6 @@
         redirected = true;
         try {
           var u = new URL(secondaryBase);
-          u.searchParams.set('from', 'primary');
-          u.searchParams.set('t', String(Date.now()));
           u.hash = window.location.hash || '#/';
           window.location.replace(u.toString());
         } catch (e) {
