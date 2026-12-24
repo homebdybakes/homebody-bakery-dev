@@ -1,0 +1,64 @@
+name: Deploy Google Apps Script
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+      - '.github/workflows/deploy-gas.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Google Clasp v3
+        run: npm install -g @google/clasp@3.4.1
+
+      - name: Write Clasp Credentials
+        env:
+          CLASPRC_JSON_SECRET: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          node -e "
+          const fs = require('fs');
+          const os = require('os');
+          const path = require('path');
+          if (!process.env.CLASPRC_JSON_SECRET) {
+            throw new Error('CLASPRC_JSON secret is empty.');
+          }
+          const parsed = JSON.parse(process.env.CLASPRC_JSON_SECRET);
+          if (!parsed.tokens && !parsed.token) {
+            throw new Error('Invalid CLASPRC_JSON format.');
+          }
+          fs.writeFileSync(path.join(os.homedir(), '.clasprc.json'), JSON.stringify(parsed, null, 2), 'utf8');
+          console.log('Wrote ~/.clasprc.json successfully.');
+          "
+
+      - name: Create .clasp.json config
+        working-directory: ./backend
+        run: |
+          cat <<EOF > .clasp.json
+          {
+            "scriptId": "${{ secrets.GAS_SCRIPT_ID }}",
+            "rootDir": "."
+          }
+          EOF
+
+      - name: Push Code to Apps Script
+        working-directory: ./backend
+        run: clasp push --force
+
+      - name: Deploy and Maintain Web App URL
+        working-directory: ./backend
+        run: |
+          clasp deploy -i "${{ secrets.GAS_DEPLOYMENT_ID }}" -d "Auto-deploy via GitHub Actions (${{ github.sha }})"

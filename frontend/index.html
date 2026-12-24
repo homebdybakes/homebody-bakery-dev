@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-bakery-cream dark:bg-stone-950">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alicia Ho Bakery</title>
+  <meta name="description" content="Small-batch handcrafted bakes from Alicia Ho Bakery — freshly baked to order.">
+  <meta property="og:title" content="Alicia Ho Bakery">
+  <meta property="og:description" content="Small-batch handcrafted bakes from Alicia Ho Bakery — freshly baked to order.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+  <link href="./css/tailwind.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else if (localStorage.theme === 'light') {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+</head>
+<body class="bg-bakery-cream text-stone-900 font-sans pb-16 dark:bg-stone-950 dark:text-stone-100 transition-colors duration-300">
+  <div id="devEnvBanner" class="bg-amber-600 text-white font-bold text-center py-0.5 text-[11px] hidden w-full z-50 relative tracking-widest uppercase">
+    DEV ENVIRONMENT — TESTING SANDBOX
+  </div>
+
+  <div id="loadingOverlay" class="fixed inset-0 bg-bakery-cream/90 dark:bg-stone-950/90 z-50 flex flex-col items-center justify-center hidden">
+    <div class="loader border-amber-700 dark:border-amber-400 border-t-transparent dark:border-t-transparent rounded-full w-10 h-10 border-2 animate-spin"></div>
+    <p id="loadingText" class="mt-4 font-semibold text-stone-800 dark:text-stone-100 animate-pulse">Loading...</p>
+  </div>
+
+  <header class="bg-white/95 backdrop-blur text-stone-900 border-b border-stone-200/90 py-3 px-4 shadow-xs sticky top-0 z-40 dark:bg-stone-950/95 dark:text-stone-100 dark:border-stone-800 transition-colors duration-300">
+    <div id="header-container" class="flex justify-between items-center max-w-6xl mx-auto gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="backBtn" type="button" class="hidden text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-colors shrink-0 p-1" onclick="Router.goBack()" aria-label="Go Back">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="flex items-center gap-2 min-w-0 cursor-pointer" onclick="Router.navigate('shop')">
+          <span class="w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-950/80 border border-amber-300 dark:border-amber-800 flex items-center justify-center text-amber-800 dark:text-amber-300 shrink-0">
+            <i class="fas fa-bread-slice text-sm"></i>
+          </span>
+          <h1 class="font-display font-semibold text-lg sm:text-xl tracking-tight truncate" id="appTitleDisplay">Alicia Ho Bakery</h1>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5 sm:gap-3.5 items-center shrink-0">
+        <span id="livePresenceBadge" class="hidden inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span data-live-count>1 Live</span>
+        </span>
+        <button id="headerMyOrdersBtn" type="button" onclick="Router.navigate('my_orders')" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-200 transition-colors" title="My Orders">
+          <i class="fas fa-receipt text-amber-700 dark:text-amber-400"></i>
+          <span class="hidden sm:inline">My Orders</span>
+        </button>
+        <button id="adminRefreshBtn" type="button" class="hidden text-lg p-1 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-transform hover:scale-110" title="Refresh Shop &amp; Orders" onclick="refreshAdminDashboard()">
+          <i class="fas fa-sync-alt text-[16px]"></i>
+        </button>
+        <button type="button" onclick="toggleDarkMode()" class="text-lg p-1 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-transform hover:scale-110" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌗</button>
+        <button type="button" id="settingsGearIcon" class="text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-colors p-1" onclick="Router.navigate(State.adminToken ? 'admin_dashboard' : 'admin_login')" title="Admin Settings" aria-label="Admin Settings">
+          <i class="fas fa-cog text-base"></i>
+        </button>
+        <button id="adminLogoutBtn" type="button" class="hidden text-lg p-1 text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-transform hover:scale-110" title="Logout" onclick="adminLogout()">
+          <i class="fas fa-sign-out-alt text-[16px]"></i>
+        </button>
+        <button type="button" class="relative cursor-pointer text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white transition-colors p-1" id="headerCartIcon" onclick="Router.navigate('cart')" title="Shopping Bag" aria-label="Shopping Bag">
+          <i class="fas fa-shopping-bag text-lg"></i>
+          <span id="headerCartCount" class="hidden absolute -top-1 -right-1.5 bg-amber-700 text-white dark:bg-amber-500 dark:text-stone-950 text-[10px] font-bold rounded-full h-4 min-w-[16px] px-1 flex items-center justify-center ring-2 ring-white dark:ring-stone-950">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto min-h-screen relative px-3" id="app-container">
+    <!-- Views injected via ES modules -->
+  </main>
+
+  <script src="./backend/config.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

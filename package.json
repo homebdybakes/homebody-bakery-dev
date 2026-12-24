@@ -1,0 +1,32 @@
+{
+  "name": "alicia-ho-bakery",
+  "version": "1.0.0",
+  "description": "Alicia Ho Bakery online storefront and order management system.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build:css": "npx tailwindcss -i ./frontend/css/tailwind-input.css -o ./frontend/css/tailwind.css --minify",
+    "build": "npm run build:css",
+    "lint": "node --check server.js && node --check backend/Code.js && node --check backend/config.js && for f in frontend/js/*.js; do node --check \"$f\" || exit 1; done"
+  },
+  "keywords": [
+    "bakery",
+    "storefront",
+    "paynow",
+    "google-apps-script"
+  ],
+  "author": "Alicia Ho Bakery",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.3.0",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

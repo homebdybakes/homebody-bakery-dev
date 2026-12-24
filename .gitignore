@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+.clasp.json
+backend/.clasp.json
+init.json
+init_*.json
+.env
