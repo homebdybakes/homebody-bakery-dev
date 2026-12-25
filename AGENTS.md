@@ -23,10 +23,6 @@
   - `backend/config.js` must have `APP_ENV = "Prod"` in the Prod repo.
 - After every change: push to Dev, deploy to Dev GAS + GitHub Pages + AI Studio, run live browser tests against the Dev user links so the user can watch, resolve any issues and retest, and **always wait for explicit user confirmation before pushing to Prod**.
 
-## Google AI Studio GitHub Sync Notes
-- Always verify whether an AI Studio app (`homebdy.bakes@gmail.com`) is already linked to its GitHub repo (`Pull updates from GitHub` available in **Settings → GitHub**).
-- If an app was created via **Import from GitHub**, AI Studio only offers **More options → Force push to `<owner>/<repo>`** (which replaces the remote `main` branch and can overwrite recent commits or `.github/` workflow files). Do **not** click `Force push` unless explicitly confirmed by the user; otherwise either link when safe or re-import & republish cleanly.
-
 ## Technical Guardrails
 - **No Native Browser Popups:** Never call `window.alert()`, `window.confirm()`, or `window.prompt()`; always use styled modals from `frontend/js/ui.js`.
 - **Dual Hosting Compatibility:** Keep all frontend asset references relative (`./css/...`, `./js/...`, `./backend/config.js`), use hash routing (`#/...`), and support both Express proxy + WebSocket live sync (AI Studio) and direct CORS-safe GAS transport (GitHub Pages).
