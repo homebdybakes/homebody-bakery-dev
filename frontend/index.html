@@ -35,45 +35,45 @@
     <p id="loadingText" class="mt-4 font-semibold text-stone-800 dark:text-stone-100 animate-pulse">Loading...</p>
   </div>
 
-  <header class="bg-white/95 backdrop-blur text-stone-900 border-b border-stone-200/90 py-3 px-4 shadow-xs sticky top-0 z-40 dark:bg-stone-950/95 dark:text-stone-100 dark:border-stone-800 transition-colors duration-300">
-    <div id="header-container" class="flex justify-between items-center max-w-6xl mx-auto gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
+  <header class="bg-white/95 backdrop-blur text-stone-900 border-b border-stone-200/90 py-2.5 sm:py-3 px-2.5 sm:px-4 shadow-xs sticky top-0 z-40 dark:bg-stone-950/95 dark:text-stone-100 dark:border-stone-800 transition-colors duration-300">
+    <div id="header-container" class="flex justify-between items-center max-w-6xl mx-auto gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
         <button id="backBtn" type="button" class="hidden text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-colors shrink-0 p-1" onclick="Router.goBack()" aria-label="Go Back">
-          <i class="fas fa-arrow-left"></i>
+          <i class="fas fa-arrow-left text-sm sm:text-base"></i>
         </button>
-        <div class="flex items-center gap-2 min-w-0 cursor-pointer" onclick="Router.navigate('shop')">
+        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 cursor-pointer" onclick="Router.navigate('shop')">
           <img
             src="./assets/homebody-logo.png?v=2"
             alt="homebody bakery"
             width="36"
             height="36"
-            class="brand-logo-icon w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
+            class="brand-logo-icon w-8 h-8 sm:w-10 sm:h-10 object-contain shrink-0"
           />
-          <h1 class="font-display font-semibold text-lg sm:text-xl tracking-tight truncate" id="appTitleDisplay">homebody bakery</h1>
+          <h1 class="font-display font-semibold text-[15px] sm:text-xl tracking-tight whitespace-nowrap truncate" id="appTitleDisplay">homebody bakery</h1>
         </div>
       </div>
 
-      <div class="flex gap-2.5 sm:gap-3.5 items-center shrink-0">
-        <span id="livePresenceBadge" class="hidden inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span data-live-count>1 Live</span>
+      <div class="flex gap-1.5 sm:gap-3.5 items-center shrink-0">
+        <span id="livePresenceBadge" class="hidden inline-flex items-center gap-1 text-[11px] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
+          <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span data-live-count>1</span><span class="hidden sm:inline"> Live</span>
         </span>
-        <button id="headerMyOrdersBtn" type="button" onclick="Router.navigate('my_orders')" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-200 transition-colors" title="My Orders">
+        <button id="headerMyOrdersBtn" type="button" onclick="Router.navigate('my_orders')" class="inline-flex items-center gap-1.5 text-xs font-bold px-2 sm:px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-200 transition-colors" title="My Orders">
           <i class="fas fa-receipt text-amber-700 dark:text-amber-400"></i>
           <span class="hidden sm:inline">My Orders</span>
         </button>
-        <button id="adminRefreshBtn" type="button" class="hidden text-lg p-1 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-transform hover:scale-110" title="Refresh Shop &amp; Orders" onclick="refreshAdminDashboard()">
-          <i class="fas fa-sync-alt text-[16px]"></i>
+        <button id="adminRefreshBtn" type="button" class="hidden text-base sm:text-lg p-1 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-transform hover:scale-110" title="Refresh Shop &amp; Orders" onclick="refreshAdminDashboard()">
+          <i class="fas fa-sync-alt text-[15px] sm:text-[16px]"></i>
         </button>
-        <button type="button" onclick="toggleDarkMode()" class="text-lg p-1 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-transform hover:scale-110" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌗</button>
+        <button type="button" onclick="toggleDarkMode()" class="text-base sm:text-lg p-1 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-transform hover:scale-110" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌗</button>
         <button type="button" id="settingsGearIcon" class="text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-colors p-1" onclick="Router.navigate(State.adminToken ? 'admin_dashboard' : 'admin_login')" title="Admin Settings" aria-label="Admin Settings">
           <i class="fas fa-cog text-base"></i>
         </button>
-        <button id="adminLogoutBtn" type="button" class="hidden text-lg p-1 text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-transform hover:scale-110" title="Logout" onclick="adminLogout()">
-          <i class="fas fa-sign-out-alt text-[16px]"></i>
+        <button id="adminLogoutBtn" type="button" class="hidden text-base sm:text-lg p-1 text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-transform hover:scale-110" title="Logout" onclick="adminLogout()">
+          <i class="fas fa-sign-out-alt text-[15px] sm:text-[16px]"></i>
         </button>
         <button type="button" class="relative cursor-pointer text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white transition-colors p-1" id="headerCartIcon" onclick="Router.navigate('cart')" title="Shopping Bag" aria-label="Shopping Bag">
-          <i class="fas fa-shopping-bag text-lg"></i>
+          <i class="fas fa-shopping-bag text-base sm:text-lg"></i>
           <span id="headerCartCount" class="hidden absolute -top-1 -right-1.5 bg-amber-700 text-white dark:bg-amber-500 dark:text-stone-950 text-[10px] font-bold rounded-full h-4 min-w-[16px] px-1 flex items-center justify-center ring-2 ring-white dark:ring-stone-950">0</span>
         </button>
       </div>

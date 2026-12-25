@@ -21,7 +21,7 @@
   - Apps Script ID: `1svORIMgBZPQGRBOKlN5HBS7M7awAHQ7pF1PRNNiRAQTMVST0TIJzNtbg`
   - Apps Script Deployment ID: `AKfycbylPEAh6dspmpuEE2pvAJGmmUrVaqFaxoS3yT87sLtAuFcYfI8qMz2i6UtJvFhW-AJK`
   - `backend/config.js` must have `APP_ENV = "Prod"` in the Prod repo.
-- After every change: push to Dev, deploy to Dev GAS + GitHub Pages + AI Studio, run live browser tests against the Dev user links so the user can watch, resolve any issues and retest, and **always wait for explicit user confirmation before pushing to Prod**.
+- After every change: push to Dev, deploy to Dev GAS + GitHub Pages + AI Studio, run live browser tests on **both Desktop (`1280×800`) and Mobile (`390×844`) viewports** against the Dev user links so the user can watch, resolve any visual/layout/functional issues observed on either viewport and retest, and **always wait for explicit user confirmation before pushing to Prod**.
 
 ## Google AI Studio GitHub Sync (In-Place Pull & Republish)
 - **Dev AI Studio App (`299a1138-a851-446c-85e2-f811babc2f3c` / `homebody-bakery-dev.ai.studio`):** permanently linked to `homebdybakes/homebody-bakery-dev` (`main`).

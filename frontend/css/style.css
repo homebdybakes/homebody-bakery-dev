@@ -36,30 +36,38 @@
 }
 
 .dark .ql-toolbar.ql-snow {
-  border-color: #374151;
-  background-color: #1f2937;
+  border-color: #292524;
+  background-color: #1c1917;
 }
 .dark .ql-container.ql-snow {
-  border-color: #374151;
+  border-color: #292524;
 }
 .dark .ql-snow .ql-stroke {
-  stroke: #d1d5db;
+  stroke: #d6d3d1;
 }
 .dark .ql-snow .ql-fill {
-  fill: #d1d5db;
+  fill: #d6d3d1;
 }
 .dark .ql-snow .ql-picker {
-  color: #d1d5db;
+  color: #d6d3d1;
 }
 .dark .ql-editor {
-  color: #f3f4f6;
+  color: #f5f5f4;
 }
 
 .brand-logo-icon {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
   flex-shrink: 0;
   object-fit: contain;
+  border-radius: 9999px;
+  background-color: #291d16;
+  padding: 1px;
+}
+
+.dark .brand-logo-icon {
+  background-color: transparent;
+  padding: 0;
 }
 
 @media (min-width: 640px) {

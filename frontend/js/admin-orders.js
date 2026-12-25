@@ -33,8 +33,8 @@ export function renderOrdersPanelHtml(orders) {
     <div class="mb-2.5 flex items-center gap-2">
       <div class="relative flex-1 min-w-0">
         <i class="fas fa-search absolute left-3 top-3 text-stone-400 text-xs"></i>
-        <input type="text" id="orderSearch" oninput="debouncedFilterAdminOrders()" placeholder="Search customer, phone, order ID, notes..." class="w-full pl-8 pr-8 py-2 border border-stone-300 dark:border-stone-700 rounded-xl text-sm bg-white dark:bg-stone-950 focus:outline-none focus:ring-2 focus:ring-amber-600">
-        <button type="button" onclick="document.getElementById('orderSearch').value=''; filterAdminOrders();" class="absolute right-2.5 top-2.5 text-stone-400 hover:text-stone-900 dark:hover:text-white" title="Clear"><i class="fas fa-times text-xs"></i></button>
+        <input type="text" id="orderSearch" oninput="debouncedFilterAdminOrders()" placeholder="Search name, phone, ID..." class="w-full pl-8 pr-8 py-2 border border-stone-300 dark:border-stone-700 rounded-xl text-sm bg-white dark:bg-stone-950 focus:outline-none focus:ring-2 focus:ring-amber-600">
+        <button type="button" id="orderSearchClearBtn" onclick="document.getElementById('orderSearch').value=''; filterAdminOrders();" class="hidden absolute right-2.5 top-2.5 text-stone-400 hover:text-stone-900 dark:hover:text-white" title="Clear"><i class="fas fa-times text-xs"></i></button>
       </div>
       <button type="button" onclick="toggleOrdersFilterDrawer()" class="relative shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs font-bold">
         <i class="fas fa-sliders-h text-[11px]"></i> Filter
@@ -76,7 +76,7 @@ export function renderOrdersPanelHtml(orders) {
 
     <div id="ordersCounterText" class="mb-2.5 px-0.5 text-[11px] font-medium text-stone-500 dark:text-stone-400"></div>
 
-    <div id="ordersList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[70vh] overflow-y-auto pr-1">
+    <div id="ordersList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
       ${renderOrderList(orders)}
     </div>
   `;
@@ -226,7 +226,9 @@ export function sortAndRenderAdminOrders() {
 }
 
 export function filterAdminOrders() {
-  const term = (document.getElementById('orderSearch')?.value || '').toLowerCase();
+  const rawSearch = document.getElementById('orderSearch')?.value || '';
+  const term = rawSearch.toLowerCase();
+  document.getElementById('orderSearchClearBtn')?.classList.toggle('hidden', rawSearch.length === 0);
   const filter = document.getElementById('orderFilter')?.value || 'all';
   const fulf = document.getElementById('orderFulfilmentFilter')?.value || 'all';
 
@@ -701,24 +703,24 @@ export function renderBakingSummaryHtml(orders, products) {
       </div>
 
       <div class="overflow-x-auto border border-stone-200 dark:border-stone-800 rounded-2xl">
-        <table class="w-full text-sm text-left">
-          <thead class="bg-stone-100 dark:bg-stone-950 text-xs uppercase text-stone-500">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-stone-100 dark:bg-stone-950 text-[11px] sm:text-xs uppercase text-stone-500">
             <tr>
-              <th class="p-3">Baked Good</th>
-              <th class="p-3 text-right">Price</th>
-              <th class="p-3 text-center">Paid Qty</th>
-              <th class="p-3 text-center">Unpaid Qty</th>
-              <th class="p-3 text-right">Confirmed Rev</th>
+              <th class="px-2 py-2.5 sm:p-3">Baked Good</th>
+              <th class="px-2 py-2.5 sm:p-3 text-right whitespace-nowrap">Price</th>
+              <th class="px-2 py-2.5 sm:p-3 text-center whitespace-nowrap">Paid</th>
+              <th class="px-2 py-2.5 sm:p-3 text-center whitespace-nowrap">Unpaid</th>
+              <th class="px-2 py-2.5 sm:p-3 text-right whitespace-nowrap">Rev</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
             ${rows.length === 0 ? '<tr><td colspan="5" class="p-4 text-center text-stone-500">No items yet.</td></tr>' : rows.map((r) => `
               <tr>
-                <td class="p-3 font-semibold">${escapeHTML(r.name)}</td>
-                <td class="p-3 text-right">$${r.price.toFixed(2)}</td>
-                <td class="p-3 text-center font-bold text-emerald-700 dark:text-emerald-400">${r.paidQty}</td>
-                <td class="p-3 text-center text-amber-700 dark:text-amber-400">${r.unpaidQty}</td>
-                <td class="p-3 text-right font-bold">$${r.revenue.toFixed(2)}</td>
+                <td class="px-2 py-2.5 sm:p-3 font-semibold">${escapeHTML(r.name)}</td>
+                <td class="px-2 py-2.5 sm:p-3 text-right whitespace-nowrap">$${r.price.toFixed(2)}</td>
+                <td class="px-2 py-2.5 sm:p-3 text-center font-bold text-emerald-700 dark:text-emerald-400">${r.paidQty}</td>
+                <td class="px-2 py-2.5 sm:p-3 text-center text-amber-700 dark:text-amber-400">${r.unpaidQty}</td>
+                <td class="px-2 py-2.5 sm:p-3 text-right font-bold whitespace-nowrap">$${r.revenue.toFixed(2)}</td>
               </tr>
             `).join('')}
           </tbody>

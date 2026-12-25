@@ -327,7 +327,7 @@ export async function renderShop(container) {
       <!-- Storefront Footer with Social Media Redirects -->
       <footer class="mt-12 pt-6 border-t border-stone-200 dark:border-stone-800 text-center space-y-3">
         <p class="font-display font-semibold text-base text-stone-800 dark:text-stone-200">${escapeHTML(shopName)}</p>
-        ${socialBarHtml ? `<div class="flex justify-center">${renderSocialLinksBarHtml(shop, { compact: true })}</div>` : ''}
+        ${socialBarHtml ? `<div class="flex justify-center">${renderSocialLinksBarHtml(shop, { compact: true, centered: true })}</div>` : ''}
         <p class="text-xs text-stone-500 dark:text-stone-400">Handcrafted with care &middot; Powered by homebody bakery</p>
       </footer>
 

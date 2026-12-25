@@ -19,7 +19,7 @@ function updatePresenceBadge(count, visible) {
   const shouldShow = Boolean(visible && State.adminToken && State.currentView === 'admin_dashboard');
   pill.classList.toggle('hidden', !shouldShow);
   const label = pill.querySelector('[data-live-count]');
-  if (label) label.textContent = `${Math.max(1, Number(count) || 1)} Live`;
+  if (label) label.textContent = String(Math.max(1, Number(count) || 1));
 }
 
 function sendFrame(obj) {

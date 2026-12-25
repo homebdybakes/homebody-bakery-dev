@@ -214,11 +214,11 @@ export function collectActiveSocialItems(shop) {
   return items;
 }
 
-export function renderSocialLinksBarHtml(shop, { compact = false } = {}) {
+export function renderSocialLinksBarHtml(shop, { compact = false, centered = false } = {}) {
   const items = collectActiveSocialItems(shop);
   if (items.length === 0) return '';
   return `
-    <div class="flex flex-wrap items-center gap-2 ${compact ? '' : 'mt-3'}" data-social-links-bar>
+    <div class="flex flex-wrap items-center ${centered ? 'justify-center' : ''} gap-2 ${compact ? '' : 'mt-3'}" data-social-links-bar>
       ${items.map((item) => `
         <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" data-social-link="${escapeHTML(item.label)}" class="inline-flex items-center gap-1.5 ${compact ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-xs sm:text-sm'} rounded-full font-semibold border transition-all hover:scale-[1.02] active:scale-95 shadow-xs ${item.pillClass}">
           <i class="${escapeHTML(item.icon)}"></i>

@@ -29,7 +29,7 @@ export function renderAdminLogin(container) {
           <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Manage menu, orders, settings &amp; social links</p>
         </div>
         <div class="relative mb-4">
-          <input type="password" id="adminPwd" placeholder="Admin Password" required class="w-full p-3 border border-stone-300 dark:border-stone-700 rounded-xl bg-stone-50 dark:bg-stone-950 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600">
+          <input type="password" id="adminPwd" placeholder="Admin Password" autocomplete="current-password" required class="w-full p-3 border border-stone-300 dark:border-stone-700 rounded-xl bg-stone-50 dark:bg-stone-950 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600">
           <i class="fas fa-eye password-toggle" onclick="togglePassword(this, 'adminPwd')"></i>
         </div>
         <button type="submit" id="adminLoginBtn" class="w-full bg-amber-700 hover:bg-amber-800 text-white py-2.5 rounded-xl font-bold transition-colors">
@@ -83,10 +83,10 @@ export async function handleAdminLogin(e) {
 
 function renderCustomSocialRowHtml(label = '', url = '') {
   return `
-    <div class="custom-social-row grid grid-cols-1 sm:grid-cols-[1fr_2fr_auto] gap-2 items-center">
+    <div class="custom-social-row grid grid-cols-1 sm:grid-cols-[1fr_2fr_auto] gap-2 items-center p-2.5 sm:p-0 rounded-xl sm:rounded-none bg-white/60 sm:bg-transparent dark:bg-stone-900/60 sm:dark:bg-transparent border border-stone-200 sm:border-0 dark:border-stone-800">
       <input type="text" class="cs-label p-2 border border-stone-300 dark:border-stone-700 rounded-lg bg-white dark:bg-stone-950 text-xs" placeholder="Label (e.g. Telegram, Carousell)" value="${escapeHTML(label)}">
       <input type="text" class="cs-url p-2 border border-stone-300 dark:border-stone-700 rounded-lg bg-white dark:bg-stone-950 text-xs" placeholder="https://..." value="${escapeHTML(url)}">
-      <button type="button" onclick="this.closest('.custom-social-row').remove(); updateSocialPreview();" class="px-2.5 py-2 rounded-lg text-xs text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" title="Remove link"><i class="fas fa-trash-alt"></i></button>
+      <button type="button" onclick="this.closest('.custom-social-row').remove(); updateSocialPreview();" class="w-full sm:w-auto px-2.5 py-2 rounded-lg text-xs font-semibold text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 border border-red-200 sm:border-0 dark:border-red-900/60 transition-colors flex items-center justify-center gap-1.5" title="Remove link"><i class="fas fa-trash-alt"></i><span class="sm:hidden">Remove link</span></button>
     </div>
   `;
 }
@@ -236,7 +236,10 @@ export async function renderAdminDashboard(container, { forceRefresh = false, in
             </div>
             <div>
               <label for="stBanner" class="block text-xs font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider mb-1">Hero Banner Image (Optional)</label>
-              <input type="file" id="stBanner" accept="image/*" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:font-semibold file:bg-amber-50 file:text-amber-800 hover:file:bg-amber-100 dark:file:bg-stone-800 dark:file:text-stone-200">
+              <div class="relative">
+                <label id="stBannerLabel" for="stBanner" class="block w-full text-center p-2.5 border border-dashed border-stone-300 dark:border-stone-700 rounded-xl cursor-pointer text-xs bg-stone-50 dark:bg-stone-950 hover:bg-stone-100 dark:hover:bg-stone-900 transition-colors truncate">Choose Hero Banner Image</label>
+                <input type="file" id="stBanner" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="document.getElementById('stBannerLabel').textContent = this.files[0] ? this.files[0].name : 'Choose Hero Banner Image'">
+              </div>
             </div>
           </div>
 
@@ -289,11 +292,11 @@ export async function renderAdminDashboard(container, { forceRefresh = false, in
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label for="stEmailProcessing" class="block text-xs font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider mb-1">Order Received Email Message</label>
-                <textarea id="stEmailProcessing" rows="2" class="w-full p-2.5 border border-stone-300 dark:border-stone-700 rounded-xl text-sm dark:bg-stone-950">${escapeHTML(shop?.emailProcessing || '')}</textarea>
+                <textarea id="stEmailProcessing" rows="3" class="w-full p-2.5 border border-stone-300 dark:border-stone-700 rounded-xl text-sm dark:bg-stone-950">${escapeHTML(shop?.emailProcessing || '')}</textarea>
               </div>
               <div>
                 <label for="stEmailConfirmed" class="block text-xs font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider mb-1">Payment Confirmed Email Message</label>
-                <textarea id="stEmailConfirmed" rows="2" class="w-full p-2.5 border border-stone-300 dark:border-stone-700 rounded-xl text-sm dark:bg-stone-950">${escapeHTML(shop?.emailConfirmed || '')}</textarea>
+                <textarea id="stEmailConfirmed" rows="3" class="w-full p-2.5 border border-stone-300 dark:border-stone-700 rounded-xl text-sm dark:bg-stone-950">${escapeHTML(shop?.emailConfirmed || '')}</textarea>
               </div>
             </div>
             <div>

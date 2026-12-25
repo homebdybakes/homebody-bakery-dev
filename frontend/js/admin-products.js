@@ -78,7 +78,7 @@ export function renderProductsPanelHtml(shop, products) {
           <label id="summaryImageLabel" for="summaryImage" class="block w-full text-center p-2.5 border border-dashed border-stone-300 dark:border-stone-700 rounded-xl cursor-pointer text-xs bg-white dark:bg-stone-900">Choose Menu Poster Image</label>
           <input type="file" id="summaryImage" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="document.getElementById('summaryImageLabel').textContent = this.files[0] ? this.files[0].name : 'Choose Menu Poster Image'">
         </div>
-        <button type="button" onclick="adminUploadSummaryFile('image')" class="w-full bg-stone-900 hover:bg-black text-white dark:bg-white dark:text-stone-950 py-2 rounded-xl font-bold text-xs mb-4 transition-colors">Upload Menu Image</button>
+        <button type="button" onclick="adminUploadSummaryFile('image')" class="w-full bg-stone-800 hover:bg-stone-700 text-stone-100 border border-stone-700 py-2 rounded-xl font-bold text-xs mb-4 transition-colors">Upload Menu Image</button>
 
         ${shop?.summaryPdfId ? `
           <div class="mb-3 p-2 bg-white dark:bg-stone-900 rounded-lg border border-stone-200 dark:border-stone-700 flex justify-between items-center gap-2">
@@ -89,7 +89,7 @@ export function renderProductsPanelHtml(shop, products) {
           <label id="summaryPdfLabel" for="summaryPdf" class="block w-full text-center p-2.5 border border-dashed border-stone-300 dark:border-stone-700 rounded-xl cursor-pointer text-xs bg-white dark:bg-stone-900">Choose Menu PDF</label>
           <input type="file" id="summaryPdf" accept="application/pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="document.getElementById('summaryPdfLabel').textContent = this.files[0] ? this.files[0].name : 'Choose Menu PDF'">
         </div>
-        <button type="button" onclick="adminUploadSummaryFile('pdf')" class="w-full bg-stone-900 hover:bg-black text-white dark:bg-white dark:text-stone-950 py-2 rounded-xl font-bold text-xs transition-colors">Upload Menu PDF</button>
+        <button type="button" onclick="adminUploadSummaryFile('pdf')" class="w-full bg-stone-800 hover:bg-stone-700 text-stone-100 border border-stone-700 py-2 rounded-xl font-bold text-xs transition-colors">Upload Menu PDF</button>
       </div>
 
       <div class="bg-stone-50 dark:bg-stone-950 p-4 rounded-2xl border border-stone-200 dark:border-stone-800">
@@ -103,7 +103,7 @@ export function renderProductsPanelHtml(shop, products) {
           <datalist id="bakeryCategoriesList">
             ${DEFAULT_CATEGORIES.map((c) => `<option value="${escapeHTML(c)}"></option>`).join('')}
           </datalist>
-          <input type="number" id="pStockLimit" min="1" placeholder="Batch Limit (optional)" class="w-full p-2.5 border border-stone-300 dark:border-stone-700 rounded-xl text-sm bg-white dark:bg-stone-900">
+          <input type="number" id="pStockLimit" min="1" placeholder="Batch Limit" class="w-full p-2.5 border border-stone-300 dark:border-stone-700 rounded-xl text-sm bg-white dark:bg-stone-900">
         </div>
         <textarea id="pDesc" placeholder="Description, flavours &amp; allergens..." rows="2" class="w-full p-2.5 border border-stone-300 dark:border-stone-700 rounded-xl mb-2 text-sm bg-white dark:bg-stone-900"></textarea>
         <div class="mb-3 relative">

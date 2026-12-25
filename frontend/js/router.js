@@ -40,15 +40,23 @@ export async function renderView(view, params = {}) {
 
   LiveSync.setView(view);
   container.innerHTML = '';
+  window.scrollTo(0, 0);
 
-  if (view === 'shop') await renderShop(container);
-  else if (view === 'my_orders') await renderMyOrdersPage(container);
-  else if (view === 'cart') await renderCartPage(container);
-  else if (view === 'checkout') await renderCheckout(container);
-  else if (view === 'payment') await renderPaymentPage(container, params);
-  else if (view === 'success') await renderSuccess(container, params);
-  else if (view === 'admin_login') renderAdminLogin(container);
-  else if (view === 'admin_dashboard') await renderAdminDashboard(container);
+  try {
+    if (view === 'shop') await renderShop(container);
+    else if (view === 'my_orders') await renderMyOrdersPage(container);
+    else if (view === 'cart') await renderCartPage(container);
+    else if (view === 'checkout') await renderCheckout(container);
+    else if (view === 'payment') await renderPaymentPage(container, params);
+    else if (view === 'success') await renderSuccess(container, params);
+    else if (view === 'admin_login') renderAdminLogin(container);
+    else if (view === 'admin_dashboard') await renderAdminDashboard(container);
+  } catch (err) {
+    // Auth expiry & API errors are already surfaced via styled modal / redirect
+    if (!err?.message || !/Invalid or expired Admin session/i.test(err.message)) {
+      console.error('View render error:', err);
+    }
+  }
 }
 
 function buildHash(view, params = {}) {
