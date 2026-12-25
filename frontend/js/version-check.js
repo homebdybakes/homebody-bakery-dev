@@ -27,7 +27,7 @@ function getSecondaryUrlWithRoute() {
   }
 }
 
-export function redirectToSecondary(reason = '') {
+export function redirectToSecondary() {
   if (_redirecting || isStaticHost()) return;
   const target = getSecondaryUrlWithRoute();
   if (!target) return;
@@ -41,21 +41,7 @@ export function redirectToSecondary(reason = '') {
 
   _redirecting = true;
   if (typeof window.__ahbMarkBooted === 'function') window.__ahbMarkBooted();
-
-  const overlay = document.createElement('div');
-  overlay.className = 'fixed inset-0 z-[200] flex items-center justify-center bg-bakery-cream/95 dark:bg-stone-950/95 p-6 text-center';
-  overlay.innerHTML = `
-    <div class="bg-white dark:bg-stone-900 border border-amber-300 dark:border-amber-800 rounded-2xl p-6 shadow-2xl max-w-sm w-full space-y-3">
-      <div class="w-10 h-10 mx-auto rounded-full border-2 border-amber-700 border-t-transparent animate-spin"></div>
-      <h2 class="font-display font-bold text-lg text-stone-900 dark:text-white">Switching to backup site</h2>
-      <p class="text-xs text-stone-600 dark:text-stone-400">${reason ? reason : 'The primary site is temporarily unresponsive. Redirecting you automatically to our backup site...'}</p>
-      <a href="${target}" class="inline-block text-xs font-bold text-amber-700 dark:text-amber-400 underline">Click here if not redirected</a>
-    </div>
-  `;
-  document.body.appendChild(overlay);
-  setTimeout(() => {
-    window.location.replace(target);
-  }, 600);
+  window.location.replace(target);
 }
 
 function isUserActivelyEditing() {
@@ -116,8 +102,16 @@ async function checkForNewVersion() {
   } catch {}
 }
 
-async function checkPrimaryHealth() {
+async function checkPrimaryHealth(simulateFailure = false) {
   if (_redirecting || isStaticHost()) return;
+  if (simulateFailure) {
+    _failCount += 1;
+    if (_failCount >= FAILOVER_THRESHOLD) {
+      redirectToSecondary();
+    }
+    return;
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), HEALTH_TIMEOUT_MS);
   try {
@@ -134,8 +128,23 @@ async function checkPrimaryHealth() {
   }
 
   if (_failCount >= FAILOVER_THRESHOLD) {
-    redirectToSecondary('The primary site stopped responding. Redirecting you to our GitHub Pages backup site...');
+    redirectToSecondary();
   }
+}
+
+function maybeRunDevFailoverSimulation() {
+  if (isStaticHost()) return;
+  const cfg = getBakeryConfig();
+  if (cfg.APP_ENV !== 'Dev') return;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('simulate_failover') !== '1') return;
+    // Allow primary page to render visibly (~2.5s), then simulate 2 failed health probes
+    setTimeout(() => {
+      checkPrimaryHealth(true);
+      setTimeout(() => checkPrimaryHealth(true), 700);
+    }, 2500);
+  } catch {}
 }
 
 export const VersionSync = {
@@ -145,14 +154,15 @@ export const VersionSync = {
     _pollTimer = setInterval(checkForNewVersion, VERSION_POLL_MS);
 
     if (!isStaticHost()) {
+      maybeRunDevFailoverSimulation();
       if (_healthTimer) clearInterval(_healthTimer);
-      _healthTimer = setInterval(checkPrimaryHealth, HEALTH_POLL_MS);
+      _healthTimer = setInterval(() => checkPrimaryHealth(false), HEALTH_POLL_MS);
     }
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         checkForNewVersion();
-        if (!isStaticHost()) checkPrimaryHealth();
+        if (!isStaticHost()) checkPrimaryHealth(false);
       }
     });
     window.addEventListener('focus', () => {
