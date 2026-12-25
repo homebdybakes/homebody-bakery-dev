@@ -23,11 +23,9 @@
   - `backend/config.js` must have `APP_ENV = "Prod"` in the Prod repo.
 - After every change: push to Dev, deploy to Dev GAS + GitHub Pages + AI Studio, run live browser tests against the Dev user links so the user can watch, resolve any issues and retest, and **always wait for explicit user confirmation before pushing to Prod**.
 
-## Google AI Studio GitHub Linking & In-Place Updates
-- After importing a repo into Google AI Studio (`homebdy.bakes@gmail.com`), open **Settings → GitHub → More options** and link the app to the existing repository:
-  - **Dev AI Studio App (`homebody-bakery-dev.ai.studio`):** link to `homebdybakes/homebody-bakery-dev` (`main`)
-  - **Prod AI Studio App (`homebody-bakery.ai.studio`):** link to `homebdybakes/homebody-bakery` (`main`)
-- Once linked, **do not delete and recreate** the AI Studio app for updates — instead open the app in Google AI Studio and click **Pull updates from GitHub → Republish** in place.
+## Google AI Studio GitHub Sync Notes
+- Always verify whether an AI Studio app (`homebdy.bakes@gmail.com`) is already linked to its GitHub repo (`Pull updates from GitHub` available in **Settings → GitHub**).
+- If an app was created via **Import from GitHub**, AI Studio only offers **More options → Force push to `<owner>/<repo>`** (which replaces the remote `main` branch and can overwrite recent commits or `.github/` workflow files). Do **not** click `Force push` unless explicitly confirmed by the user; otherwise either link when safe or re-import & republish cleanly.
 
 ## Technical Guardrails
 - **No Native Browser Popups:** Never call `window.alert()`, `window.confirm()`, or `window.prompt()`; always use styled modals from `frontend/js/ui.js`.
