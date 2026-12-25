@@ -23,6 +23,12 @@
   - `backend/config.js` must have `APP_ENV = "Prod"` in the Prod repo.
 - After every change: push to Dev, deploy to Dev GAS + GitHub Pages + AI Studio, run live browser tests against the Dev user links so the user can watch, resolve any issues and retest, and **always wait for explicit user confirmation before pushing to Prod**.
 
+## Google AI Studio GitHub Linking & In-Place Updates
+- After importing a repo into Google AI Studio (`homebdy.bakes@gmail.com`), open **Settings → GitHub → More options** and link the app to the existing repository:
+  - **Dev AI Studio App (`homebody-bakery-dev.ai.studio`):** link to `homebdybakes/homebody-bakery-dev` (`main`)
+  - **Prod AI Studio App (`homebody-bakery.ai.studio`):** link to `homebdybakes/homebody-bakery` (`main`)
+- Once linked, **do not delete and recreate** the AI Studio app for updates — instead open the app in Google AI Studio and click **Pull updates from GitHub → Republish** in place.
+
 ## Technical Guardrails
 - **No Native Browser Popups:** Never call `window.alert()`, `window.confirm()`, or `window.prompt()`; always use styled modals from `frontend/js/ui.js`.
 - **Dual Hosting Compatibility:** Keep all frontend asset references relative (`./css/...`, `./js/...`, `./backend/config.js`), use hash routing (`#/...`), and support both Express proxy + WebSocket live sync (AI Studio) and direct CORS-safe GAS transport (GitHub Pages).
