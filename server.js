@@ -316,8 +316,8 @@ app.use(bodyParser.json({ limit: '50mb' }));
 // Use no-cache so browsers always revalidate immediately after new deployments
 app.use('/css', express.static(path.join(__dirname, 'frontend', 'css'), { maxAge: 0, etag: true, lastModified: true, setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
 app.use('/js', express.static(path.join(__dirname, 'frontend', 'js'), { maxAge: 0, etag: true, lastModified: true, setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
-app.use('/assets', express.static(path.join(__dirname, 'frontend', 'assets'), { maxAge: '7d', etag: true, lastModified: true }));
-app.use('/assets', express.static(path.join(__dirname, 'public', 'assets'), { maxAge: '7d', etag: true, lastModified: true }));
+app.use('/assets', express.static(path.join(__dirname, 'frontend', 'assets'), { maxAge: 0, etag: true, lastModified: true, setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
+app.use('/assets', express.static(path.join(__dirname, 'public', 'assets'), { maxAge: 0, etag: true, lastModified: true, setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
 app.get('/version.json', (req, res) => {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.json(getBuildVersionInfo());
